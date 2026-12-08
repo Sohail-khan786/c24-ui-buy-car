@@ -4,6 +4,9 @@ import Detail from "./pages/Detail";
 import Payment from "./pages/Payement";
 import PaymentStatus from "./pages/PaymentStatus";
 
+import "antd/dist/reset.css";
+import "./index.css";
+
 const BuyCarApp = () => {
   return (
     <Routes>
