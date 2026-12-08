@@ -2,6 +2,7 @@ import { Table, Button, Space, Tag } from "antd";
 import { Link } from "react-router-dom";
 import type { TableColumnsType } from "antd";
 import CustomSearch from "../components/CustomSearch";
+import CarCard from "../components/carCard";
 
 interface DataType {
   key: string;
@@ -106,9 +107,19 @@ const Listing = () => {
   ];
 
   return (
-    <div className="p-6 bg-white min-h-screen">
-      <CustomSearch />
-      <div className="mb-6">
+    <div className=" bg-white min-h-screen">
+      <div className="py-2 px-3 !bg-[#4736fe]">
+        <CustomSearch />
+      </div>
+      <div className="py-2 px-3">
+        <img
+          src="https://c24-media-service.c24.tech/production/prod/c24-assembly-service/uae/national_day_sale_uae/Top%20Banner%20-%20CLP%20-%20mweb.png?width=2400&format=auto&quality=75"
+          alt="Banner"
+          className="w-full aspect-[254/100] bg-cover bg-center bg-no-repeat rounded-2xl"
+        />
+      </div>
+      <CarCard />
+      {/* <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-800 mb-2">
           Available Cars
         </h1>
@@ -120,7 +131,7 @@ const Listing = () => {
         dataSource={data}
         pagination={{ pageSize: 10 }}
         className="shadow-lg rounded-lg"
-      />
+      /> */}
     </div>
   );
 };
