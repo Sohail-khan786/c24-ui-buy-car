@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/Users/apple/.nvm/versions/node/v26.1.0/bin/node /Users/apple/workspace/react/mfe/c24-ui-buy-car/node_modules/typescript/bin/tsc --project /Users/apple/workspace/react/mfe/c24-ui-buy-car/node_modules/.federation/tsconfig.16e1bc68f8a0aae2a9ac91f07e24665a.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/Users/apple/.nvm/versions/node/v26.1.0/bin/node /Users/apple/workspace/react/mfe/c24-ui-buy-car/node_modules/typescript/bin/tsc --project /Users/apple/workspace/react/mfe/c24-ui-buy-car/node_modules/.federation/tsconfig.0104a95dd1ce0abe29d3f566a14947bb.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "/Users/apple/.nvm/versions/node/v26.1.0/bin/node /Users/apple/workspace/react/mfe/c24-ui-buy-car/node_modules/typescript/bin/tsc --project /Users/apple/workspace/react/mfe/c24-ui-buy-car/node_modules/.federation/tsconfig.16e1bc68f8a0aae2a9ac91f07e24665a.json"
+      "cmd": "/Users/apple/.nvm/versions/node/v26.1.0/bin/node /Users/apple/workspace/react/mfe/c24-ui-buy-car/node_modules/typescript/bin/tsc --project /Users/apple/workspace/react/mfe/c24-ui-buy-car/node_modules/.federation/tsconfig.0104a95dd1ce0abe29d3f566a14947bb.json"
     },
-    "timestamp": 1791619661692
+    "timestamp": 1796716721455
   }
 }

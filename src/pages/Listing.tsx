@@ -1,6 +1,7 @@
 import { Table, Button, Space, Tag } from "antd";
 import { Link } from "react-router-dom";
 import type { TableColumnsType } from "antd";
+import CustomSearch from "../components/CustomSearch";
 
 interface DataType {
   key: string;
@@ -106,6 +107,7 @@ const Listing = () => {
 
   return (
     <div className="p-6 bg-white min-h-screen">
+      <CustomSearch />
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-gray-800 mb-2">
           Available Cars

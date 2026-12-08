@@ -1,17 +1,14 @@
-import { Card, Button } from "antd";
+import { Card } from "antd";
 import { CloseCircleOutlined } from "@ant-design/icons";
 
 const Failure = () => {
   return (
-    <div className="p-6 bg-gray-50  flex justify-center items-center">
+    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-6">
       <Card>
         <div>
-          <CloseCircleOutlined style={{ color: "red", fontSize: "26px" }} />
+          <CloseCircleOutlined className="text-2xl text-red-600" />
         </div>
-        <div
-          className="text-lg font-semibold mt-4"
-          style={{ fontSize: "24px" }}
-        >
+        <div className="mt-4 text-2xl font-semibold">
           Ooops! Something went wrong
         </div>
         <div className="text-gray-600 mt-2">

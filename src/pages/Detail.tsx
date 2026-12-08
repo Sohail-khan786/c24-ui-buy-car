@@ -170,7 +170,7 @@ const Detail = () => {
               </p>
             </div>
 
-            <Space direction="vertical" style={{ width: "100%" }} size="middle">
+            <Space direction="vertical" className="w-full" size="middle">
               <Button type="primary" size="large" block>
                 Contact Dealer
               </Button>
