@@ -3,6 +3,14 @@ import { Link } from "react-router-dom";
 import type { TableColumnsType } from "antd";
 import CustomSearch from "../components/CustomSearch";
 import CarCard from "../components/carCard";
+import FilterChip from "../components/FilterChip";
+import {
+  FilterOutlined,
+  SortDescendingOutlined,
+  CarOutlined,
+  DollarOutlined,
+  BankOutlined,
+} from "@ant-design/icons";
 
 interface DataType {
   key: string;
@@ -15,123 +23,52 @@ interface DataType {
 }
 
 const Listing = () => {
-  const data: DataType[] = [
+  const filterList = [
     {
-      key: "1",
-      id: 1,
-      brand: "Toyota",
-      model: "Camry",
-      year: 2023,
-      price: 28000,
-      status: "Available",
+      icon: <FilterOutlined />,
+      label: "Filters",
+      key: "filters",
     },
     {
-      key: "2",
-      id: 2,
-      brand: "Honda",
-      model: "Civic",
-      year: 2022,
-      price: 24000,
-      status: "Available",
+      icon: <SortDescendingOutlined />,
+      label: "Sort By",
+      key: "sortBy",
     },
     {
-      key: "3",
-      id: 3,
-      brand: "BMW",
-      model: "X5",
-      year: 2023,
-      price: 65000,
-      status: "Sold",
+      icon: <CarOutlined />,
+      label: "Make & Model",
+      key: "filters",
     },
     {
-      key: "4",
-      id: 4,
-      brand: "Mercedes",
-      model: "C-Class",
-      year: 2021,
-      price: 42000,
-      status: "Available",
+      icon: <DollarOutlined />,
+      label: "Budget",
+      key: "filters",
     },
     {
-      key: "5",
-      id: 5,
-      brand: "Audi",
-      model: "A4",
-      year: 2022,
-      price: 45000,
-      status: "Available",
-    },
-  ];
-
-  const columns: TableColumnsType<DataType> = [
-    {
-      title: "Brand",
-      dataIndex: "brand",
-      key: "brand",
-    },
-    {
-      title: "Model",
-      dataIndex: "model",
-      key: "model",
-    },
-    {
-      title: "Year",
-      dataIndex: "year",
-      key: "year",
-    },
-    {
-      title: "Price",
-      dataIndex: "price",
-      key: "price",
-      render: (price) => `$${price.toLocaleString()}`,
-    },
-    {
-      title: "Status",
-      dataIndex: "status",
-      key: "status",
-      render: (status: string) => (
-        <Tag color={status === "Available" ? "green" : "red"}>{status}</Tag>
-      ),
-    },
-    {
-      title: "Action",
-      key: "action",
-      render: (_, record) => (
-        <Space size="middle">
-          <Link to={`/buy/${record.id}`}>
-            <Button type="primary">View Details</Button>
-          </Link>
-        </Space>
-      ),
+      icon: <BankOutlined />,
+      label: "Monthly EMI",
+      key: "filters",
     },
   ];
 
   return (
     <div className=" bg-white min-h-screen">
-      <div className="py-2 px-3 !bg-[#4736fe]">
+      <div className="py-3 px-3 !bg-[#4736fe]">
         <CustomSearch />
       </div>
-      <div className="py-2 px-3">
+      <div className=" !bg-[#4736fe]">
         <img
           src="https://c24-media-service.c24.tech/production/prod/c24-assembly-service/uae/national_day_sale_uae/Top%20Banner%20-%20CLP%20-%20mweb.png?width=2400&format=auto&quality=75"
           alt="Banner"
-          className="w-full aspect-[254/100] bg-cover bg-center bg-no-repeat rounded-2xl"
+          className="w-full aspect-[254/100] bg-cover bg-center bg-no-repeat "
         />
       </div>
-      <CarCard />
-      {/* <div className="mb-6">
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">
-          Available Cars
-        </h1>
-        <p className="text-gray-600">Browse and select your dream car</p>
+      <div className="py-4 px-3 flex gap-2.5 overflow-x-auto scrollbar-hide">
+        {filterList.map((filterItem) => {
+          return <FilterChip filterItem={filterItem} />;
+        })}
       </div>
-
-      <Table
-        columns={columns}
-        dataSource={data}
-        pagination={{ pageSize: 10 }}
-        className="shadow-lg rounded-lg"
-      /> */}
+      <CarCard />
     </div>
   );
 };
