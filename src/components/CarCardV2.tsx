@@ -3,7 +3,7 @@ export default function CarCard() {
   return (
     <div className="flex  border border-gray-200  rounded-lg  h-[188px] w-[100%] relative">
       <div className="w-fit bg-amber-300 truncate absolute top-0 left-0 px-2 rounded-tl-lg">
-        Car tag
+        Car tagv2
       </div>
       <div className="w-[140px] border-r border-gray-200 px-1.5 flex flex-col justify-between ">
         <div className="h-[150px] flex justify-center items-center">
