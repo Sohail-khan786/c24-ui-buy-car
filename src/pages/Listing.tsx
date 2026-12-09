@@ -68,6 +68,24 @@ const Listing = () => {
           return <FilterChip filterItem={filterItem} />;
         })}
       </div>
+      <div className="py-4 px-3 ">
+        <h1 className="text-l font-semibold">
+          114 Used Cars in Dubai --------------
+        </h1>
+        <div className="flex gap-2">
+          <div className="text-sm truncate">
+            Dubai used car market offers a wide range of brands, models, body
+            types, and price points to its buyers, but finding a reliable
+            dealership/seller is an enormous task. With Cars24, you can browse
+            and buy used cars in Dubai from home, finance, and purchase entirely
+            online, with home delivery or hub collection available for eligible
+            orders. From shortlisting the right second hand cars in Dubai to
+            post-sale warranty, our team will assist you at every step to buy
+            second hand cars in Dubai.
+          </div>
+          <button className="text-blue-500 text-nowrap">... Read More</button>
+        </div>
+      </div>
       <div className="py-4 px-3 flex gap-2.5">
         <CarCard />
       </div>
