@@ -8,6 +8,9 @@ export default defineConfig({
     federation({
       name: "c24_ui_buy_car",
       filename: "remoteEntry.js",
+      dev: {
+        remoteHmr: true,
+      },
       exposes: {
         "./BuyCar": "./src/components/BuyCar",
         "./BuyCarApp": "./src/BuyCarApp",

@@ -2,7 +2,7 @@ import { Table, Button, Space, Tag } from "antd";
 import { Link } from "react-router-dom";
 import type { TableColumnsType } from "antd";
 import CustomSearch from "../components/CustomSearch";
-import CarCard from "../components/carCard";
+import CarCard from "../components/CarCard";
 import FilterChip from "../components/FilterChip";
 import {
   FilterOutlined,
