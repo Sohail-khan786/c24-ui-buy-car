@@ -11,6 +11,7 @@ const BuyCarApp = () => {
   return (
     <Routes>
       <Route index element={<Listing />} />
+      <Route path="/home" element={<Listing />} />
       <Route path=":id" element={<Detail />} />
       <Route path="/payment" element={<Payment />} />
       <Route path="/payment/status" element={<PaymentStatus />} />

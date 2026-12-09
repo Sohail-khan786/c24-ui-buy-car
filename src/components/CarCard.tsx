@@ -1,3 +1,8 @@
 export default function CarCard() {
-  return <div>CarCard</div>;
+  return (
+    <div className="flex flex-col border border-gray-200  rounded-lg">
+      <div>Car Image</div>
+      <div>Car details</div>
+    </div>
+  );
 }

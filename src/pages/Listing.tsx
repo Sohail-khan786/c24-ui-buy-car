@@ -68,7 +68,9 @@ const Listing = () => {
           return <FilterChip filterItem={filterItem} />;
         })}
       </div>
-      <CarCard />
+      <div className="py-4 px-3 flex gap-2.5">
+        <CarCard />
+      </div>
     </div>
   );
 };
