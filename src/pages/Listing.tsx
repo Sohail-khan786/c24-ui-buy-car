@@ -11,18 +11,13 @@ import {
   DollarOutlined,
   BankOutlined,
 } from "@ant-design/icons";
-
-interface DataType {
-  key: string;
-  id: number;
-  brand: string;
-  model: string;
-  year: number;
-  price: number;
-  status: string;
-}
+import { createRazorPayOrder } from "../services/razorPay-service.js";
+import { useEffect, useState } from "react";
+import { getCarList } from "../services/listing-service.ts";
+import type { CarCardType } from "../types/api-response-types.ts";
 
 const Listing = () => {
+  const [carList, setCarList] = useState<CarCardType[]>([]);
   const filterList = [
     {
       icon: <FilterOutlined />,
@@ -50,6 +45,31 @@ const Listing = () => {
       key: "filters",
     },
   ];
+
+  const fetchCarList = async () => {
+    const payload = {
+      path: "buy-used-cars-dubai",
+      tenantId: "UAE_CAR_LISTING",
+      searchFilter: [],
+      cityId: "undefined",
+      sort: "bestmatch",
+      size: 20,
+      page: {
+        currentPage: 1,
+        carListOffset: 0,
+        size: 20,
+        sort: "bestmatch",
+        searchAfter: [4, 0, 1.4997999668121338, 1701320485134, "9713507862"],
+      },
+    };
+    const carListResponse = await getCarList(payload);
+    const carListCopy = [...carList, ...carListResponse];
+    setCarList(carListCopy || []);
+  };
+
+  useEffect(() => {
+    fetchCarList();
+  }, []);
 
   return (
     <div className=" bg-white min-h-screen">
@@ -86,8 +106,10 @@ const Listing = () => {
           <button className="text-blue-500 text-nowrap">... Read More</button>
         </div>
       </div>
-      <div className="py-4 px-3 flex gap-2.5">
-        <CarCard />
+      <div className="py-4 px-3 flex gap-2.5 flex-col">
+        {carList.map((carItem) => (
+          <CarCard key={carItem.id} carItem={carItem} />
+        ))}
       </div>
     </div>
   );

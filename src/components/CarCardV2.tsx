@@ -1,5 +1,7 @@
 import { HeartOutlined } from "@ant-design/icons";
-export default function CarCard() {
+import type { CarCardType } from "../types/api-response-types";
+
+export default function CarCard({ carItem }: { carItem: CarCardType }) {
   return (
     <div className="flex  border border-gray-200  rounded-lg  h-[188px] w-[100%] relative">
       <div className="w-fit bg-amber-300 truncate absolute top-0 left-0 px-2 rounded-tl-lg">
