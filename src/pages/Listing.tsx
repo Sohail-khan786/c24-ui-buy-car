@@ -18,6 +18,7 @@ import type { CarCardType } from "../types/api-response-types.ts";
 
 const Listing = () => {
   const [carList, setCarList] = useState<CarCardType[]>([]);
+  console.log("🚀 ~ Listing ~ carList:", carList);
   const filterList = [
     {
       icon: <FilterOutlined />,
