@@ -38,3 +38,25 @@ export const getCarList = async (payload: any): Promise<CarCardType[]> => {
     return [];
   }
 };
+
+export const getSearchListSuggestion = async (searchText: string) => {
+  console.log(
+    "🚀 ~ at the start getSearchListSuggestion ~ getSearchListSuggestion:",
+  );
+
+  try {
+    const response = await axios.get(
+      `https://c24-bff-service-stage.qac24svc.dev/api/v1/suggestion?text=${searchText}`,
+      {
+        headers: {
+          "x-tenant-id": "UAE_CAR_LISTING",
+          x_experiment_id: "d1c65cb4-7273-4d4e-8b6c-3378530f1a47",
+        },
+      },
+    );
+    console.log("🚀 ~ getSearchListSuggestion ~ response:", response?.data);
+    return response?.data;
+  } catch (error) {
+    console.error("Error fetching car list:", error);
+  }
+};

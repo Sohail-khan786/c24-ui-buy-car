@@ -19,7 +19,7 @@ export default function CustomSearch({
         }}
         onClick={onSearchInputClick}
       />
-      <WishListComponent />
+      {/* <WishListComponent /> */}
     </div>
   );
 }
