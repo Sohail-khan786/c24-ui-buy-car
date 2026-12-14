@@ -4,6 +4,7 @@ import type { TableColumnsType } from "antd";
 import CustomSearch from "../components/CustomSearch";
 import CarCard from "../components/CarCardV2";
 import FilterChip from "../components/FilterChip";
+import SearchCarModal from "../components/SearchCarModal";
 import {
   FilterOutlined,
   SortDescendingOutlined,
@@ -12,13 +13,18 @@ import {
   BankOutlined,
 } from "@ant-design/icons";
 import { createRazorPayOrder } from "../services/razorPay-service.js";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { getCarList } from "../services/listing-service.ts";
 import type { CarCardType } from "../types/api-response-types.ts";
 
 const Listing = () => {
   const [carList, setCarList] = useState<CarCardType[]>([]);
-  console.log("🚀 ~ Listing ~ carList:", carList);
+  // console.log("🚀 ~ Listing ~ carList:", carList);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [searchText, setSearchText] = useState("");
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+
+  const observerRef = useRef<IntersectionObserver | null>(null);
   const filterList = [
     {
       icon: <FilterOutlined />,
@@ -47,7 +53,7 @@ const Listing = () => {
     },
   ];
 
-  const fetchCarList = async () => {
+  const fetchCarList = async (pageNumber: number) => {
     const payload = {
       path: "buy-used-cars-dubai",
       tenantId: "UAE_CAR_LISTING",
@@ -56,7 +62,7 @@ const Listing = () => {
       sort: "bestmatch",
       size: 20,
       page: {
-        currentPage: 1,
+        currentPage: pageNumber,
         carListOffset: 0,
         size: 20,
         sort: "bestmatch",
@@ -66,16 +72,64 @@ const Listing = () => {
     const carListResponse = await getCarList(payload);
     const carListCopy = [...carList, ...carListResponse];
     setCarList(carListCopy || []);
+    setCurrentPage(pageNumber);
+  };
+
+  const lastElementRef = (node: HTMLDivElement | null) => {
+    // console.log("🚀 ~ lastElementRef ~ node:", node);
+    // console.log("🚀 observerRef.current", observerRef.current);
+
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+    }
+    observerRef.current = new IntersectionObserver(
+      (entries) => {
+        // console.log("🚀 ~ lastElementRef ~ entries:", entries);
+        if (entries[0].isIntersecting) {
+          // console.log("🚀 ~ Last element is visible!");
+          fetchCarList(currentPage + 1);
+        }
+      },
+      {
+        threshold: 0.2,
+      },
+    );
+
+    if (node) {
+      observerRef.current.observe(node);
+    }
+  };
+
+  const onInputChange = (searchTextCopy: string) => {
+    console.log("🚀 ~ onInputChange ~ searchTextCopy:", searchTextCopy);
+    setSearchText(searchTextCopy);
+  };
+
+  const onSearchInputClick = () => {
+    setIsSearchModalOpen(true);
+  };
+
+  const onSearchModalClose = () => {
+    setIsSearchModalOpen(false);
   };
 
   useEffect(() => {
-    fetchCarList();
+    fetchCarList(currentPage);
   }, []);
 
   return (
-    <div className=" bg-white min-h-screen">
+    <div className=" bg-white min-h-screen ">
       <div className="py-3 px-3 !bg-[#4736fe]">
-        <CustomSearch />
+        <CustomSearch
+          onInputChange={onInputChange}
+          onSearchInputClick={onSearchInputClick}
+        />
+      </div>
+      <div className=" w-full h-full">
+        <SearchCarModal
+          isSearchModalOpen={isSearchModalOpen}
+          onSearchModalClose={onSearchModalClose}
+        />
       </div>
       <div className=" !bg-[#4736fe]">
         <img
@@ -107,9 +161,12 @@ const Listing = () => {
           <button className="text-blue-500 text-nowrap">... Read More</button>
         </div>
       </div>
+
       <div className="py-4 px-3 flex gap-2.5 flex-col">
-        {carList.map((carItem) => (
-          <CarCard key={carItem.id} carItem={carItem} />
+        {carList.map((carItem, index) => (
+          <div ref={index === carList.length - 1 ? lastElementRef : null}>
+            <CarCard key={carItem.id} carItem={carItem} />
+          </div>
         ))}
       </div>
     </div>

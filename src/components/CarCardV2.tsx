@@ -37,12 +37,14 @@ export default function CarCard({ carItem }: { carItem: CarCardType }) {
         {carTag?.displayText}
       </div>
       <div className=" min-w-[140px] border-r border-gray-200 px-1.5 flex flex-col justify-between ">
-        <div className="h-[100px] flex justify-center items-center object-contain pt-5">
-          <img
-            src={listingImage?.uri}
-            alt={carName}
-            className="h-full w-full object-cover"
-          />
+        <div className="h-full flex justify-center items-center">
+          <div className="h-[100px] flex justify-center items-center pt-5">
+            <img
+              src={listingImage?.uri}
+              alt={carName}
+              className="h-full w-full object-contain"
+            />
+          </div>
         </div>
         <div className="flex justify-center items-center pb-1.5">
           <img
