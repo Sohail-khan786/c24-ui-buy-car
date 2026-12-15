@@ -134,3 +134,10 @@ export interface CarCardType {
     hubName: string;
   };
 }
+
+export interface CarSearchSuggestionItem {
+  displayTitle: string;
+  searchKey: string;
+  score: number;
+  query: string[];
+}

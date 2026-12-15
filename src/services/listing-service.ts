@@ -1,5 +1,8 @@
 import axios from "axios";
-import type { CarCardType } from "../types/api-response-types";
+import type {
+  CarCardType,
+  CarSearchSuggestionItem,
+} from "../types/api-response-types";
 
 const getCarListResponseParsed = (response: any): CarCardType[] => {
   const carList: CarCardType[] = [];
@@ -39,11 +42,9 @@ export const getCarList = async (payload: any): Promise<CarCardType[]> => {
   }
 };
 
-export const getSearchListSuggestion = async (searchText: string) => {
-  console.log(
-    "🚀 ~ at the start getSearchListSuggestion ~ getSearchListSuggestion:",
-  );
-
+export const getSearchListSuggestion = async (
+  searchText: string,
+): Promise<CarSearchSuggestionItem[]> => {
   try {
     const response = await axios.get(
       `https://c24-bff-service-stage.qac24svc.dev/api/v1/suggestion?text=${searchText}`,
@@ -54,9 +55,9 @@ export const getSearchListSuggestion = async (searchText: string) => {
         },
       },
     );
-    console.log("🚀 ~ getSearchListSuggestion ~ response:", response?.data);
-    return response?.data;
+    return response?.data as CarSearchSuggestionItem[];
   } catch (error) {
     console.error("Error fetching car list:", error);
+    return [];
   }
 };

@@ -23,6 +23,10 @@ const Listing = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [searchText, setSearchText] = useState("");
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const [hasMoreCars, setHasMoreCars] = useState<boolean>(true);
+  const [appliedSearchFilters, setAppliedSearchFilters] = useState<string[]>(
+    [],
+  );
 
   const observerRef = useRef<IntersectionObserver | null>(null);
   const filterList = [
@@ -53,11 +57,14 @@ const Listing = () => {
     },
   ];
 
-  const fetchCarList = async (pageNumber: number) => {
+  const fetchCarList = async (
+    pageNumber: number,
+    searchFilterPassed: string[],
+  ) => {
     const payload = {
       path: "buy-used-cars-dubai",
       tenantId: "UAE_CAR_LISTING",
-      searchFilter: [],
+      searchFilter: searchFilterPassed,
       cityId: "undefined",
       sort: "bestmatch",
       size: 20,
@@ -70,9 +77,22 @@ const Listing = () => {
       },
     };
     const carListResponse = await getCarList(payload);
-    const carListCopy = [...carList, ...carListResponse];
+    if (carListResponse.length === 0) {
+      setHasMoreCars(false);
+      return;
+    }
+    let carListCopy = [];
+    if (pageNumber === 1) {
+      carListCopy = [...carListResponse];
+      console.log("🚀 ~ fetchCarList ~ carListCopy:", carListCopy);
+    } else {
+      carListCopy = [...carList, ...carListResponse];
+      console.log("🚀 ~ fetchCarList ~ carListCopy:", carListCopy);
+    }
     setCarList(carListCopy || []);
+    setHasMoreCars(true);
     setCurrentPage(pageNumber);
+    setAppliedSearchFilters(searchFilterPassed);
   };
 
   const lastElementRef = (node: HTMLDivElement | null) => {
@@ -85,9 +105,9 @@ const Listing = () => {
     observerRef.current = new IntersectionObserver(
       (entries) => {
         // console.log("🚀 ~ lastElementRef ~ entries:", entries);
-        if (entries[0].isIntersecting) {
+        if (entries[0].isIntersecting && hasMoreCars) {
           // console.log("🚀 ~ Last element is visible!");
-          fetchCarList(currentPage + 1);
+          fetchCarList(currentPage + 1, appliedSearchFilters);
         }
       },
       {
@@ -114,7 +134,7 @@ const Listing = () => {
   };
 
   useEffect(() => {
-    fetchCarList(currentPage);
+    fetchCarList(currentPage, []);
   }, []);
 
   return (
@@ -123,12 +143,14 @@ const Listing = () => {
         <CustomSearch
           onInputChange={onInputChange}
           onSearchInputClick={onSearchInputClick}
+          value={""}
         />
       </div>
       <div className=" w-full h-full">
         <SearchCarModal
           isSearchModalOpen={isSearchModalOpen}
           onSearchModalClose={onSearchModalClose}
+          fetchCarList={fetchCarList}
         />
       </div>
       <div className=" !bg-[#4736fe]">
