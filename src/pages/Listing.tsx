@@ -16,6 +16,7 @@ import { createRazorPayOrder } from "../services/razorPay-service.js";
 import { useEffect, useState, useRef } from "react";
 import { getCarList } from "../services/listing-service.ts";
 import type { CarCardType } from "../types/api-response-types.ts";
+import FilterModal from "../components/FilterModal.tsx";
 
 const Listing = () => {
   const [carList, setCarList] = useState<CarCardType[]>([]);
@@ -23,6 +24,7 @@ const Listing = () => {
   const [currentPage, setCurrentPage] = useState(0);
   const [searchText, setSearchText] = useState("");
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const [isFiltreModalOpen, setIsFiltreModalOpen] = useState<boolean>(false);
   const [hasMoreCars, setHasMoreCars] = useState<boolean>(true);
   const [appliedSearchFilters, setAppliedSearchFilters] = useState<string[]>(
     [],
@@ -84,10 +86,10 @@ const Listing = () => {
     let carListCopy = [];
     if (pageNumber === 1) {
       carListCopy = [...carListResponse];
-      console.log("🚀 ~ fetchCarList ~ carListCopy:", carListCopy);
+      // console.log("🚀 ~ fetchCarList ~ carListCopy:", carListCopy);
     } else {
       carListCopy = [...carList, ...carListResponse];
-      console.log("🚀 ~ fetchCarList ~ carListCopy:", carListCopy);
+      // console.log("🚀 ~ fetchCarList ~ carListCopy:", carListCopy);
     }
     setCarList(carListCopy || []);
     setHasMoreCars(true);
@@ -121,7 +123,7 @@ const Listing = () => {
   };
 
   const onInputChange = (searchTextCopy: string) => {
-    console.log("🚀 ~ onInputChange ~ searchTextCopy:", searchTextCopy);
+    // console.log("🚀 ~ onInputChange ~ searchTextCopy:", searchTextCopy);
     setSearchText(searchTextCopy);
   };
 
@@ -131,6 +133,18 @@ const Listing = () => {
 
   const onSearchModalClose = () => {
     setIsSearchModalOpen(false);
+  };
+
+  const onFiltreModalClose = () => {
+    setIsFiltreModalOpen(false);
+  };
+
+  const onFilterChipClick = () => {
+    console.log(
+      "🚀 ~ onFilterChipClick ~ onFilterChipClick:",
+      onFilterChipClick,
+    );
+    setIsFiltreModalOpen(true);
   };
 
   useEffect(() => {
@@ -153,6 +167,12 @@ const Listing = () => {
           fetchCarList={fetchCarList}
         />
       </div>
+      <div className=" w-full h-full">
+        <FilterModal
+          isFiltreModalOpen={isFiltreModalOpen}
+          onFiltreModalClose={onFiltreModalClose}
+        />
+      </div>
       <div className=" !bg-[#4736fe]">
         <img
           src="https://c24-media-service.c24.tech/production/prod/c24-assembly-service/uae/national_day_sale_uae/Top%20Banner%20-%20CLP%20-%20mweb.png?width=2400&format=auto&quality=75"
@@ -162,7 +182,12 @@ const Listing = () => {
       </div>
       <div className="py-4 px-3 flex gap-2.5 overflow-x-auto scrollbar-hide">
         {filterList.map((filterItem) => {
-          return <FilterChip filterItem={filterItem} />;
+          return (
+            <FilterChip
+              filterItem={filterItem}
+              onFilterChipClick={onFilterChipClick}
+            />
+          );
         })}
       </div>
       <div className="py-4 px-3 ">
