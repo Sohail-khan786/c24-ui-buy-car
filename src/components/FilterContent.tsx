@@ -3,16 +3,45 @@ import CustomSearch from "./CustomSearch";
 import { DownCircleFilled, UpCircleFilled } from "@ant-design/icons";
 import { useState } from "react";
 
-export default function FilterContent() {
-  const [showSubFilterType, setShowSubFilterType] = useState<boolean>(false);
+export default function FilterContent({
+  selectedFilter,
+}: {
+  selectedFilter: object;
+}) {
+  const [selectedFilterIndexList, setSelectedFilterIndexList] = useState<
+    number[]
+  >([]);
 
-  const onExpandMore = () => {
-    setShowSubFilterType(true);
+  const onExpandMore = (index: number) => {
+    const selectedFilterIndexListcopy = [...selectedFilterIndexList];
+    selectedFilterIndexListcopy.push(index);
+    setSelectedFilterIndexList(selectedFilterIndexListcopy);
   };
 
-  const onExpandLess = () => {
-    setShowSubFilterType(false);
+  const onExpandLess = (index: number) => {
+    console.log("🚀 ~ onExpandLess ~ index:", index);
+    console.log(
+      "🚀 ~ onExpandLess ~ selectedFilterIndexList:",
+      selectedFilterIndexList,
+    );
+    const selectedFilterIndexListcopy = [...selectedFilterIndexList].filter(
+      (filterIndex) => {
+        return filterIndex !== index;
+      },
+    );
+    console.log(
+      "🚀 ~ onExpandLess ~ selectedFilterIndexListcopy:",
+      selectedFilterIndexListcopy,
+    );
+    setSelectedFilterIndexList(selectedFilterIndexListcopy);
   };
+
+  // const onOptionItemClicked = (index: number) => {
+  //   const selectedFilterIndexListcopy = [...selectedFilterIndexList];
+  //   selectedFilterIndexListcopy.push(index);
+  //   setSelectedFilterIndexList(selectedFilterIndexListcopy);
+
+  // };
   return (
     <div>
       <div className="w-full">
@@ -22,61 +51,69 @@ export default function FilterContent() {
           value={""}
         />
       </div>
-      <div className="text-l font-semibold">All brands</div>
-      <div
-        className={`border border-gray-300 p-2 rounded-xl ${showSubFilterType ? "bg-violet-100" : ""}`}
-      >
-        <div
-          className={`py-2 ${
-            showSubFilterType ? "border-b border-dotted border-gray-400" : ""
-          }`}
-        >
-          <div className="flex justify-between">
-            <Checkbox>
-              Nissan<span className="text-gray-400 text-[12px] mr-2">(20)</span>
-            </Checkbox>
-            <div className="text-xl text-violet-300">
-              {!showSubFilterType && (
-                <DownCircleFilled onClick={onExpandMore} />
-              )}
-              {showSubFilterType && <UpCircleFilled onClick={onExpandLess} />}
-            </div>
-          </div>
-        </div>
+      <div className="text-l font-semibold">{selectedFilter?.subtitle}</div>
+      {(selectedFilter?.options).map((optionItem: object, index: number) => {
+        const isCurrentFilterOpened = selectedFilterIndexList.includes(index);
 
-        {showSubFilterType && (
-          <div className="py-2">
-            <div className="flex justify-between">
-              <Checkbox>
-                Mistubushi
-                <span className="text-gray-400 text-[12px] mr-2">(20)</span>
-              </Checkbox>
-              <div className="text-xl text-violet-300">
-                <DownCircleFilled />
-              </div>
-            </div>
-            <div className="flex justify-between">
-              <Checkbox>
-                Toyota
-                <span className="text-gray-400 text-[12px] mr-2">(20)</span>
-              </Checkbox>
-              <div className="text-xl text-violet-300">
-                <DownCircleFilled />
+        return (
+          <div
+            className={`border border-gray-300 p-2 rounded-xl ${isCurrentFilterOpened ? "bg-violet-100" : ""} mb-2`}
+            onClick={() => {
+              onOptionItemClicked(index);
+            }}
+          >
+            <div
+              className={`py-2 ${
+                isCurrentFilterOpened
+                  ? "border-b border-dotted border-gray-400"
+                  : ""
+              }`}
+            >
+              <div className="flex justify-between">
+                <Checkbox>
+                  {optionItem?.display}
+                  <span className="text-gray-400 text-[12px] mr-2">
+                    ({optionItem?.count})
+                  </span>
+                </Checkbox>
+                <div className="text-xl text-violet-300">
+                  {!isCurrentFilterOpened && (
+                    <DownCircleFilled
+                      onClick={() => {
+                        onExpandMore(index);
+                      }}
+                    />
+                  )}
+                  {isCurrentFilterOpened && (
+                    <UpCircleFilled
+                      onClick={() => {
+                        onExpandLess(index);
+                      }}
+                    />
+                  )}
+                </div>
               </div>
             </div>
 
-            <div className="flex justify-between">
-              <Checkbox>
-                Honda
-                <span className="text-gray-400 text-[12px] mr-2">(20)</span>
-              </Checkbox>
-              <div className="text-xl text-violet-300">
-                <DownCircleFilled />
+            {isCurrentFilterOpened && (
+              <div className="py-2">
+                {(optionItem?.children || []).map((childrenItem: object) => {
+                  return (
+                    <div className="flex justify-between">
+                      <Checkbox>
+                        {childrenItem?.display || ""}
+                        <span className="text-gray-400 text-[12px] mr-2">
+                          (20)
+                        </span>
+                      </Checkbox>
+                    </div>
+                  );
+                })}
               </div>
-            </div>
+            )}
           </div>
-        )}
-      </div>
+        );
+      })}
     </div>
   );
 }

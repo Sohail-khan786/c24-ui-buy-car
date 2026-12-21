@@ -61,3 +61,17 @@ export const getSearchListSuggestion = async (
     return [];
   }
 };
+
+export const getFilters = async (payload: any) => {
+  try {
+    const response = await axios.post(
+      `https://c24-bff-service-stage.qac24svc.dev/api/v1/facets-v3`,
+      payload,
+    );
+
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching car list:", error);
+    return {};
+  }
+};

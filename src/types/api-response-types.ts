@@ -135,9 +135,108 @@ export interface CarCardType {
   };
 }
 
+export interface FilterLabel {
+  text: string;
+}
+
+export interface FilterCaption {
+  text: string;
+}
+
+export interface FilterCondition {
+  key: string;
+  value: string;
+}
+
+export interface PlatformVisibility {
+  desktop: boolean;
+  msite: boolean;
+  app: boolean;
+  pulse: boolean;
+}
+export interface BaseFilterOption {
+  display: string;
+  count: number;
+  caption?: FilterCaption[];
+  label?: FilterLabel;
+}
+
+export interface SortOption {
+  display: string;
+  sortType: string;
+  count: number;
+  order: number;
+}
+
+export interface NestedFilterOption extends BaseFilterOption {
+  filter?: FilterCondition;
+  children?: NestedFilterOption[];
+}
 export interface CarSearchSuggestionItem {
   displayTitle: string;
   searchKey: string;
   score: number;
   query: string[];
+}
+
+export interface SectionHeaderItem {
+  id: string;
+  type: "SECTION_HEADER";
+  title: FilterLabel;
+}
+
+export interface SearchBarItem {
+  id: string;
+  type: "SEARCH_BAR";
+  placeholder: string;
+}
+
+export interface SortGroupItem {
+  id: string;
+  type: "SORT_GROUP";
+  filterKey: string;
+  variant: string;
+  options: {
+    sortType: string;
+    label: FilterLabel;
+  }[];
+}
+
+export interface NestedListItem {
+  id: string;
+  type: "NESTED_LIST";
+  category: string;
+  filterKey: string;
+  childFilterKey: string;
+  operator: string;
+  subOperator: string;
+  captions?: FilterCaption[];
+  options: NestedFilterOption[];
+}
+
+export type FilterItem =
+  | SectionHeaderItem
+  | SearchBarItem
+  | SortGroupItem
+  | NestedListItem;
+
+export interface FilterConfig {
+  visibility: boolean;
+  persist: boolean;
+  viewType: string;
+  title?: string;
+  category: string;
+  name: string;
+  items?: FilterItem[];
+  options?: SortOption[] | NestedFilterOption[];
+  platformVisibility?: PlatformVisibility;
+
+  // Optional properties for nested filters
+  conditionalOperator?: string;
+  subOperator?: string;
+  operator?: string;
+  subtitle?: string;
+  icon?: string;
+  inlineIcon?: string;
+  availSearch?: boolean;
 }
