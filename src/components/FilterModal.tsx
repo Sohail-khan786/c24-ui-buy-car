@@ -8,9 +8,11 @@ import FilterContent from "./FilterContent";
 export default function FilterModal({
   isFiltreModalOpen,
   onFiltreModalClose,
+  fetchCarList,
 }: {
   isFiltreModalOpen: boolean;
   onFiltreModalClose: () => void;
+  fetchCarList: (pageNumber: number, searchFilterPassed: string[]) => void;
 }) {
   const [filterList, setFilterList] = useState<FilterConfig[]>([]);
   const [selectedFilter, setSelecetedFilter] = useState<object>({});
@@ -87,6 +89,7 @@ export default function FilterModal({
 
   const payloadTransformLogic = () => {
     let groupOfElementOfSameType = {};
+    let payLoadToPass: string[] = [];
 
     selectedFilterOptionItemList.forEach((selectedOptionItem) => {
       const elementAfterSplitting = (selectedOptionItem || "")?.split(":");
@@ -109,16 +112,24 @@ export default function FilterModal({
 
       const filtreTypeList = Object.keys(groupOfElementOfSameType);
 
-      const payLoadToPass = filtreTypeList.map((filterType) => {
+      payLoadToPass = filtreTypeList.map((filterType) => {
         return `${filterType}:in:${groupOfElementOfSameType[filterType].join(",")}`;
       });
       console.log("🚀 ~ payloadTransformLogic ~ payLoadToPass:", payLoadToPass);
-
-      return payLoadToPass;
     });
+    return payLoadToPass;
   };
 
-  const onApplyFilterClick = () => {};
+  const onApplyFilterClick = () => {
+    const searchFilters = payloadTransformLogic();
+    // console.log(
+    //   "🚀 ~ onApplyFilterClick ~ payloadTransformLogic:",
+    //   payloadTransformLogic(),
+    // );
+    // console.log("🚀 ~ onApplyFilterClick ~ searchFilters:", searchFilters);
+    fetchCarList(1, searchFilters);
+    onFiltreModalClose();
+  };
 
   useEffect(() => {
     getFilterList();

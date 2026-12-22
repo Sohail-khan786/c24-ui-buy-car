@@ -63,6 +63,7 @@ const Listing = () => {
     pageNumber: number,
     searchFilterPassed: string[],
   ) => {
+    console.log("🚀 ~ fetchCarList ~ searchFilterPassed:", searchFilterPassed);
     const payload = {
       path: "buy-used-cars-dubai",
       tenantId: "UAE_CAR_LISTING",
@@ -171,6 +172,7 @@ const Listing = () => {
         <FilterModal
           isFiltreModalOpen={isFiltreModalOpen}
           onFiltreModalClose={onFiltreModalClose}
+          fetchCarList={fetchCarList}
         />
       </div>
       <div className=" !bg-[#4736fe]">

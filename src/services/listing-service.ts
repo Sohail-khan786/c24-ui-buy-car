@@ -31,7 +31,7 @@ const getCarListResponseParsed = (response: any): CarCardType[] => {
 export const getCarList = async (payload: any): Promise<CarCardType[]> => {
   try {
     const response = await axios.post(
-      `https://c24-bff-service-stage.qac24svc.dev/api/v1/listing-page`,
+      `https://bff-uae.c24.tech/api/v1/listing-page`,
       payload,
     );
     const parsedResponse = getCarListResponseParsed(response.data);
@@ -47,7 +47,7 @@ export const getSearchListSuggestion = async (
 ): Promise<CarSearchSuggestionItem[]> => {
   try {
     const response = await axios.get(
-      `https://c24-bff-service-stage.qac24svc.dev/api/v1/suggestion?text=${searchText}`,
+      `https://bff-uae.c24.tech/api/v1/suggestion?text=${searchText}`,
       {
         headers: {
           "x-tenant-id": "UAE_CAR_LISTING",
@@ -65,7 +65,7 @@ export const getSearchListSuggestion = async (
 export const getFilters = async (payload: any) => {
   try {
     const response = await axios.post(
-      `https://c24-bff-service-stage.qac24svc.dev/api/v1/facets-v3`,
+      `https://bff-uae.c24.tech/api/v1/facets-v3`,
       payload,
     );
 
