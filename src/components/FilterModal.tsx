@@ -9,10 +9,12 @@ export default function FilterModal({
   isFiltreModalOpen,
   onFiltreModalClose,
   fetchCarList,
+  appliedSearchFilters,
 }: {
   isFiltreModalOpen: boolean;
   onFiltreModalClose: () => void;
   fetchCarList: (pageNumber: number, searchFilterPassed: string[]) => void;
+  appliedSearchFilters: [];
 }) {
   const [filterList, setFilterList] = useState<FilterConfig[]>([]);
   const [selectedFilter, setSelecetedFilter] = useState<object>({});
@@ -43,12 +45,17 @@ export default function FilterModal({
     setSelecetedFilter(selectedFilterCopy);
   };
 
+  const generateFilterKey = (filterObj) => {
+    return `${filterObj?.filter?.key}:=:${filterObj?.filter?.value}`;
+  };
+
   const onCheckBoxSelect = (selectedOptionItem: object) => {
     console.log(
       "🚀 ~ onCheckBoxSelect ~ selectedOptionItem:",
       selectedOptionItem,
     );
-    const filterKeyToAdd = `${selectedOptionItem?.filter?.key}:in:${selectedOptionItem?.filter?.value}`;
+    // const filterKeyToAdd = `${selectedOptionItem?.filter?.key}:in:${selectedOptionItem?.filter?.value}`;
+    const filterKeyToAdd = generateFilterKey(selectedOptionItem);
 
     let selectedFilterOptionItemListCopy = [...selectedFilterOptionItemList];
 
@@ -70,6 +77,34 @@ export default function FilterModal({
     setSelectedFilterOptionItemList(selectedFilterOptionItemListCopy);
   };
 
+  const checkIfOptionIsSelected = (selectedOptionItem: object) => {
+    const filterKey = generateFilterKey(selectedOptionItem);
+    console.log("🚀 ~ checkIfOptionIsSelected ~ filterKey:", filterKey);
+
+    if (filterKey.includes("SUV")) {
+      console.log("🚀 ~ checkIfOptionIsSelected ~ checkIfOptionIsSelected:");
+      console.log("🚀 ~ checkIfOptionIsSelected ~ filterKey:", filterKey);
+    }
+    // const filterKey = `${selectedOptionItem?.filter?.key}:in:${selectedOptionItem?.filter?.value}`;
+    console.log(
+      "🚀 ~ checkIfOptionIsSelected ~ selectedFilterOptionItemList:",
+      selectedFilterOptionItemList,
+    );
+
+    const selectedFilterOptionItemLowerCaseList =
+      selectedFilterOptionItemList.map((filterKey) => {
+        return filterKey.toLowerCase();
+      });
+    console.log(
+      "🚀 ~ checkIfOptionIsSelected ~ selectedFilterOptionItemLowerCaseList:",
+      selectedFilterOptionItemLowerCaseList,
+    );
+    const isChecked = selectedFilterOptionItemLowerCaseList.includes(
+      filterKey.toLowerCase(),
+    );
+    return isChecked;
+  };
+
   const displayContent = () => {
     if (selectedFilter?.viewType === "NESTED_CHECKBOX") {
       {
@@ -80,6 +115,8 @@ export default function FilterModal({
         <FilterContentOptions
           selectedFilter={selectedFilter}
           onCheckBoxSelect={onCheckBoxSelect}
+          // selectedFilterOptionItemList={selectedFilterOptionItemList}
+          checkIfOptionIsSelected={checkIfOptionIsSelected}
         />
       );
     } else {
@@ -87,47 +124,13 @@ export default function FilterModal({
     }
   };
 
-  const payloadTransformLogic = () => {
-    let groupOfElementOfSameType = {};
-    let payLoadToPass: string[] = [];
-
-    selectedFilterOptionItemList.forEach((selectedOptionItem) => {
-      const elementAfterSplitting = (selectedOptionItem || "")?.split(":");
-      console.log("🚀 ~ elementAfterSplitting:", elementAfterSplitting);
-      const FilterKey = elementAfterSplitting[0];
-      const FilterValue = elementAfterSplitting[2];
-      if (!groupOfElementOfSameType[FilterKey]) {
-        groupOfElementOfSameType = {
-          ...groupOfElementOfSameType,
-          [FilterKey]: [FilterValue],
-        };
-      } else {
-        const prevValueList = groupOfElementOfSameType[FilterKey];
-        const updatedValueList = [...prevValueList, FilterValue];
-        groupOfElementOfSameType = {
-          ...groupOfElementOfSameType,
-          [FilterKey]: updatedValueList,
-        };
-      }
-
-      const filtreTypeList = Object.keys(groupOfElementOfSameType);
-
-      payLoadToPass = filtreTypeList.map((filterType) => {
-        return `${filterType}:in:${groupOfElementOfSameType[filterType].join(",")}`;
-      });
-      console.log("🚀 ~ payloadTransformLogic ~ payLoadToPass:", payLoadToPass);
-    });
-    return payLoadToPass;
-  };
-
   const onApplyFilterClick = () => {
-    const searchFilters = payloadTransformLogic();
     // console.log(
     //   "🚀 ~ onApplyFilterClick ~ payloadTransformLogic:",
     //   payloadTransformLogic(),
     // );
     // console.log("🚀 ~ onApplyFilterClick ~ searchFilters:", searchFilters);
-    fetchCarList(1, searchFilters);
+    fetchCarList(1, selectedFilterOptionItemList);
     onFiltreModalClose();
   };
 
@@ -138,6 +141,11 @@ export default function FilterModal({
   // useEffect(() => {
   //   payloadTransformLogic();
   // }, [selectedFilterOptionItemList]);
+
+  useEffect(() => {
+    const selectedFilterOptionItemListCopy = [...appliedSearchFilters];
+    setSelectedFilterOptionItemList(selectedFilterOptionItemListCopy);
+  }, [appliedSearchFilters]);
 
   return (
     <Modal

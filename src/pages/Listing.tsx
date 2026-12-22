@@ -59,6 +59,39 @@ const Listing = () => {
     },
   ];
 
+  const payloadTransformLogicOnFilters = (filterList: string[]) => {
+    let groupOfElementOfSameType = {};
+    let payLoadToPass: string[] = [];
+
+    filterList.forEach((selectedOptionItem) => {
+      const elementAfterSplitting = (selectedOptionItem || "")?.split(":");
+      console.log("🚀 ~ elementAfterSplitting:", elementAfterSplitting);
+      const FilterKey = elementAfterSplitting[0];
+      const FilterValue = elementAfterSplitting[2];
+      if (!groupOfElementOfSameType[FilterKey]) {
+        groupOfElementOfSameType = {
+          ...groupOfElementOfSameType,
+          [FilterKey]: [FilterValue],
+        };
+      } else {
+        const prevValueList = groupOfElementOfSameType[FilterKey];
+        const updatedValueList = [...prevValueList, FilterValue];
+        groupOfElementOfSameType = {
+          ...groupOfElementOfSameType,
+          [FilterKey]: updatedValueList,
+        };
+      }
+
+      const filtreTypeList = Object.keys(groupOfElementOfSameType);
+
+      payLoadToPass = filtreTypeList.map((filterType) => {
+        return `${filterType}:in:${groupOfElementOfSameType[filterType].join(",")}`;
+      });
+      console.log("🚀 ~ payloadTransformLogic ~ payLoadToPass:", payLoadToPass);
+    });
+    return payLoadToPass;
+  };
+
   const fetchCarList = async (
     pageNumber: number,
     searchFilterPassed: string[],
@@ -67,7 +100,7 @@ const Listing = () => {
     const payload = {
       path: "buy-used-cars-dubai",
       tenantId: "UAE_CAR_LISTING",
-      searchFilter: searchFilterPassed,
+      searchFilter: payloadTransformLogicOnFilters(searchFilterPassed),
       cityId: "undefined",
       sort: "bestmatch",
       size: 20,
@@ -173,6 +206,7 @@ const Listing = () => {
           isFiltreModalOpen={isFiltreModalOpen}
           onFiltreModalClose={onFiltreModalClose}
           fetchCarList={fetchCarList}
+          appliedSearchFilters={appliedSearchFilters}
         />
       </div>
       <div className=" !bg-[#4736fe]">

@@ -1,17 +1,25 @@
 import { Checkbox } from "antd";
+import { useState } from "react";
 
 export default function FilterContentOptions({
   selectedFilter,
   onCheckBoxSelect,
+  selectedFilterOptionItemList,
+  checkIfOptionIsSelected,
 }: {
   selectedFilter: object;
   onCheckBoxSelect: () => void;
+  selectedFilterOptionItemList: string[];
+  checkIfOptionIsSelected: () => boolean;
 }) {
   return (
     <div>
       <div className="font-semibold mb-2">{selectedFilter?.title}</div>
 
-      {(selectedFilter?.options).map((optionItem) => {
+      {(selectedFilter?.options).map((optionItem, index) => {
+        const filterKey = `${optionItem?.filter?.key}:in:${optionItem?.filter?.value}`;
+        // const isChecked = selectedFilterOptionItemList.includes(filterKey);
+        const isChecked = checkIfOptionIsSelected(optionItem);
         return (
           <div className=" border border-gray-300 rounded-xl  mb-2">
             <div className="pl-2  flex justify-between">
@@ -20,6 +28,7 @@ export default function FilterContentOptions({
                   onChange={() => {
                     onCheckBoxSelect(optionItem);
                   }}
+                  checked={isChecked}
                 ></Checkbox>
                 <div className="flex gap-2">
                   <div className="font-semibold ">{optionItem?.display}</div>
